@@ -4,7 +4,7 @@
 
 Public, bilingual project information for an oncology research prototype (v0.0.1). This repository contains only static website HTML, style, interface scripts and conceptual illustrations. It does **not** contain the medical application, backend, database, model weights, credentials, patient records or private technical documentation.
 
-[Medical Oracle System v0.0.1 – private project repository](https://github.com/TheoniLaskari/Medical_Oracle_System_v0.0.1) (access only by explicit authorization). A link does not grant access. Research prototype, not for patient care or autonomous medical decisions.
+[Medical Oracle System v0.0.1 – private project repository](https://theonilaskari.github.io/Medical_Oracle/documentation/) (access only by explicit authorization). A link does not grant access. Research prototype, not for patient care or autonomous medical decisions.
 
 Copyright notice: © 2026 Theoni Laskari; rights and third-party rights are reserved subject to applicable law and university policy. Public website availability does not grant a licence to the private application.
 
@@ -17,3 +17,7 @@ Photographs (web-optimized copies, public domain):
 - [Doctor viewing mammogram](https://commons.wikimedia.org/wiki/File:Doctor_viewing_mammogram.jpg), Bill Branson / National Cancer Institute (1992), archival photograph.
 
 The photographs provide subject-matter context; they do not depict the Medical Oracle application or its model outputs.
+
+## Feasibility study
+
+The public feasibility section summarizes Appendix Θ (December 2026), including the nine scenario aggregates, five-year TCO, economic and cash NPV, sensitivity and proposed risk-screening extensions. It does not publish the original Excel, full internal allocations, confidential procurement data, or any clinical performance claims. The study is indicative and the cash model is intentionally separate from the value of staff capacity.
