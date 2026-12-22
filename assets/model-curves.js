@@ -28,7 +28,7 @@ function render(){
  const cards=$("model-result-cards");cards.replaceChildren();
  for(const r of items){const card=el("article","model-result");card.append(el("h3","",r.meta.name+" · "+r.meta.task[li]));const p=el("p","result-source",r.meta.source+" · "+t("threshold 0.50","κατώφλι 0,50"));card.append(p);
  const grid=el("div","metric-mini-grid");for(const [m,label] of Object.entries(labels)){const box=el("div","metric-mini");box.append(el("strong","",["roc_auc","brier"].includes(m)?fmt(r[m],4):pct(r[m])),el("span","",label));grid.append(box);}card.append(grid);
- const cm=el("div","cm-grid");for(const v of [t("Actual / predicted","Πραγματικό / πρόβλεψη"),t("Negative","Αρνητική"),t("Positive","Θετική"),t("Negative","Αρνητικό"),"TN "+fmt(r.cm[0][0]),"FP "+fmt(r.cm[0][1]),t("Positive","Θετικό"),"FN "+fmt(r.cm[1][0]),"TP "+fmt(r.cm[1][1])])cm.append(el("span","",v));card.append(cm);
+ const cm=el("div","cm-grid");for(const v of [t("Actual / predicted","Πραγματικό / πρόβλεψη"),t("Negative","Αρνητική"),t("Positive","Θετική"),t("Negative","Αρνητικό"),"TN "+fmt(r.cm[0][0],0),"FP "+fmt(r.cm[0][1],0),t("Positive","Θετικό"),"FN "+fmt(r.cm[1][0],0),"TP "+fmt(r.cm[1][1],0)])cm.append(el("span","",v));card.append(cm);
  card.append(el("p","result-conclusion",r.meta.note[li]));cards.append(card);}
 }
 function renderSurvival(){
