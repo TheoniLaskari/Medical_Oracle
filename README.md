@@ -7,3 +7,13 @@ Public, bilingual project information for an oncology research prototype (v0.0.1
 [Medical Oracle System v0.0.1 – private project repository](https://github.com/TheoniLaskari/Medical_Oracle_System_v0.0.1) (access only by explicit authorization). A link does not grant access. Research prototype, not for patient care or autonomous medical decisions.
 
 Copyright notice: © 2026 Theoni Laskari; rights and third-party rights are reserved subject to applicable law and university policy. Public website availability does not grant a licence to the private application.
+
+## Public visual and research evidence
+
+The website contains original high-level diagrams and aggregate research metrics (Chapter 7 frozen evaluation, release v0.0.1); it does not include patient files, trained artifacts, or application source.
+
+Photographs (web-optimized copies, public domain):
+- [Breast cancer cells](https://commons.wikimedia.org/wiki/File:Breast_cancer_cells.jpg), Dr. Cecil Fox / National Cancer Institute (1987), H&E micrograph.
+- [Doctor viewing mammogram](https://commons.wikimedia.org/wiki/File:Doctor_viewing_mammogram.jpg), Bill Branson / National Cancer Institute (1992), archival photograph.
+
+The photographs provide subject-matter context; they do not depict the Medical Oracle application or its model outputs.
