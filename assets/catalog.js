@@ -1,0 +1,1 @@
+"use strict";(()=>{document.querySelectorAll(".catalog-jump").forEach(a=>a.addEventListener("click",()=>{const d=document.getElementById(a.hash.slice(1));if(d instanceof HTMLDetailsElement)d.open=true;}));const id=location.hash.slice(1);const d=document.getElementById(id);if(d instanceof HTMLDetailsElement&&d.classList.contains("catalog-group"))d.open=true;})();
