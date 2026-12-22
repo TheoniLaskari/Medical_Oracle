@@ -1,0 +1,55 @@
+(function diagramLibrary(){
+"use strict";
+const data=window.MO_DIAGRAMS;if(!data)return;
+const en=document.documentElement.lang==="en",L=(g,e)=>en?e:g,$=id=>document.getElementById(id);
+const groups={identity:L("Ταυτότητα και πρόσβαση","Identity and access"),administration:L("Διοίκηση","Administration"),clinical:L("Κλινική φροντίδα","Clinical care"),research:L("Έρευνα","Research"),ml:L("AI / ML","AI / ML"),engineering:L("Τεχνική λειτουργία","Engineering"),assurance:L("Ασφάλεια και ποιότητα","Security and quality")};
+const stateLabels={Pending:"Σε αναμονή",Verified:"Επαληθευμένο",Suspended:"Σε αναστολή",Revoked:"Ανακληθέν",Open:"Ανοικτό",InProgress:"Σε εξέλιξη",WaitingReply:"Αναμονή απάντησης",Resolved:"Επιλύθηκε",Closed:"Κλειστό",Proposed:"Προτεινόμενο",Booked:"Προγραμματισμένο",Arrived:"Προσέλευση",Fulfilled:"Ολοκληρωμένο",Draft:"Προσχέδιο",Submitted:"Υποβλήθηκε",Acknowledged:"Παραλήφθηκε",Queued:"Στην ουρά",Extracted:"Εξήχθη",Reviewed:"Εξετάστηκε",Assigned:"Ανατέθηκε",Delivered:"Παραδόθηκε",Approved:"Εγκρίθηκε",Requested:"Αιτήθηκε",Withdrawn:"Αποσύρθηκε",Running:"Εκτελείται",Completed:"Ολοκληρώθηκε",Candidate:"Υποψήφιο",Released:"Διατέθηκε",Stopped:"Διακόπηκε",Remediation:"Αποκατάσταση",Restricted:"Περιορίστηκε",Blocked:"Αποκλεισμένο",Failed:"Απέτυχε"};
+const stateFor=c=>data.states[c.id]??(["CL05","CL10","CL11","CL12","CL13","CL17"].includes(c.id)?data.states.PRED:null);
+const escape=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function wrap(s,len){const out=[];let curr="";for(const word of String(s).split(/\s+/)){if(curr&&(curr+" "+word).length>len){out.push(curr);curr=word;}else curr+=(curr?" ":"")+word;}if(curr)out.push(curr);return out;}
+function text(x,y,s,opts={}){const {size=15,bold=false,anchor="middle",color="#234d56",lines=0}=opts,ss=lines?wrap(s,lines):[s];return `<text x="${x}" y="${y}" fill="${color}" font-family="system-ui,Arial,sans-serif" font-size="${size}" font-weight="${bold?700:500}" text-anchor="${anchor}">${ss.map((p,j)=>`<tspan x="${x}" dy="${j?size+3:0}">${escape(p)}</tspan>`).join("")}</text>`}
+const line=(x,y,x2,y2,arrow=true,dash=false)=>`<path d="M${x} ${y}L${x2} ${y2}" stroke="#4d837c" stroke-width="1.7" fill="none"${arrow?' marker-end="url(#arr)"':""}${dash?' stroke-dasharray="6 4"':""}/>`;
+function rect(x,y,w,h,t,fill="#fff",stroke="#9fc6bb",opts={}){const size=opts.size||14,limit=opts.lines||24,ss=wrap(t,limit);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}"/>`+text(x+w/2,y+h/2-(ss.length-1)*(size+3)/2+size*.35,t,{size,bold:true,lines:limit,color:opts.color||"#234d56"});}
+const svg=(w,h,tt,body)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escape(tt)}"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5 0 7" fill="#4d837c"/></marker></defs><rect width="${w}" height="${h}" rx="5" fill="#edf5f2"/>${body}</svg>`;
+function actors(c){return en?c.an:c.ae}
+function step(c,s){return s[en?2:1]}
+function useCase(c){const w=1040,h=585;let a=actors(c),out=`<rect x="260" y="40" width="741" height="510" rx="8" fill="#fdfefc" stroke="#8bb4ac" stroke-width="2"/>`+text(630,65,"MEDICAL ORACLE SYSTEM",{size:14,bold:true});const ay=a.map((_,i)=>120+i*155);for(const [i,s] of c.steps.entries()){const y=117+i*112;out+=line(212,ay[s[0]]+15,298,y,false);out+=line(695,y,780,277,true,true);}
+ a.forEach((v,i)=>{const y=ay[i];out+=`<g stroke="#1b6865" stroke-width="2.4" fill="none"><circle cx="130" cy="${y-22}" r="11"/><path d="M130 ${y-11}v34m-22-20h44m-22 20-18 25m18-25 18 25"/></g>`+text(130,y+66,v,{size:13,bold:true,lines:24});});
+ c.steps.forEach((s,i)=>{let y=117+i*112;out+=`<ellipse cx="496" cy="${y}" rx="197" ry="36" fill="#dbece4" stroke="#81afa3"/>`+text(496,y-2,step(c,s),{size:15,bold:true,lines:43});});
+ out+=`<ellipse cx="883" cy="277" rx="104" ry="53" fill="#164754" stroke="#437780"/>`+text(883,262,L("Έλεγχος δικαιώματος και προϋποθέσεων","Authorization and preconditions"),{size:14,bold:true,color:"#f3fbf7",lines:20})+text(714,257,"«include»",{size:11,bold:true,color:"#507a73"});
+ return svg(w,h,c[en?"en":"el"],out);}
+function activity(c){const a=actors(c),w=1040,h=590,n=a.length+1,left=25,area=990,ww=area/n;let out="";const all=[...a,L("Πλατφόρμα","Platform")];
+ all.forEach((v,j)=>{const x=left+j*ww;out+=`<rect x="${x}" y="35" width="${ww}" height="525" fill="${j%2?"#e5f0e9":"#f5faf7"}" stroke="#b3cdc5"/><rect x="${x}" y="35" width="${ww}" height="45" fill="#cfe5db"/>`+text(x+ww/2,55,v,{size:13,bold:true,lines:26});});
+ let lastx=left+c.steps[0][0]*ww+ww/2,lasty=92;out+=`<circle cx="${lastx}" cy="92" r="6" fill="#185c59"/>`;
+ for(const [j,s] of c.steps.entries()){let x=left+s[0]*ww+ww/2,y=114+j*88;out+=line(lastx,lasty,x,y,true);out+=rect(x-ww/2+13,y,ww-26,65,step(c,s),"#fff","#9fc6bb",{lines:n===4?24:31,size:13});lastx=x;lasty=y+65;}
+ const gx=left+(n-1)*ww+ww/2,gy=467;
+ out+=line(lastx,lasty,gx,gy-25);out+=`<path d="M${gx} ${gy-28}l65 28-65 28-65-28z" fill="#f2eddb" stroke="#b3a776"/>`+text(gx,gy-3,L("Επιτρέπεται;","Authorized?"),{size:12,bold:true});
+ out+=line(gx-40,gy+16,gx-84,522);out+=line(gx+40,gy+16,gx+76,522);
+ const bx=Math.max(left,gx-ww/2+8);
+ out+=rect(bx,522,(ww-20)/2,38,L("Όχι: εκκρεμεί","No: pending"),"#efe9d9","#b8aa82",{size:11,lines:14});out+=rect(bx+(ww-20)/2+5,522,(ww-20)/2,38,L("Ναι: καταγραφή","Yes: record"),"#d0e9d8","#8bb9a8",{size:11,lines:14});
+ return svg(w,h,c[en?"en":"el"],out);}
+function sequence(c){const a=actors(c),w=1120,h=665,parts=[...a,L("Διεπαφή","UI"),L("Υπηρεσία / policy","Service / policy"),L("Δεδομένα","Data")],n=parts.length,xx=parts.map((_,j)=>65+j*(w-130)/(n-1));let out="";
+ parts.forEach((v,j)=>{out+=rect(xx[j]-55,28,110,58,v,"#d4e8df","#87b2a7",{size:12,lines:16})+`<path d="M${xx[j]} 86V627" stroke="#9dbdb5" stroke-dasharray="6 5"/>`;});
+ const ui=n-3,api=n-2,db=n-1;
+ function msg(from,to,y,t,dash=false){const x=xx[from],x2=xx[to],mid=(x+x2)/2;return line(x,y,x2,y,true,dash)+text(mid,y-8,t,{size:11,lines:Math.max(14,Math.floor(Math.abs(x2-x)/6.7))});}
+ let y=130;
+ c.steps.forEach((s,j)=>{out+=msg(s[0],ui,y,step(c,s))+msg(ui,api,y+30,L("Αίτημα και έλεγχος","Request and check"))+msg(api,db,y+58,L("Επιτρεπόμενη πράξη","Authorized action"))+msg(db,api,y+82,L("Τρέχουσα κατάσταση","Current state"),true)+msg(api,s[0],y+105,L("Αποτέλεσμα / κατάσταση","Result / status"),true);y+=124;});
+ return svg(w,h,c[en?"en":"el"],out);}
+function state(c){const arr=stateFor(c);if(!arr)return null;const states=[...new Set(arr.flatMap(v=>v.slice(0,2)).filter(k=>k!=="[*]"))];const branch=arr.filter(x=>x[0]==="[*]").length>1;
+ const w=1040,h=branch?440:230;let out="";const name=k=>en?k.replace(/([a-z])([A-Z])/g,"$1 $2"):stateLabels[k]??k;
+ if(!branch){let n=states.length,dx=(w-130)/Math.max(n,1),y=100;let pos={};states.forEach((k,i)=>pos[k]=65+i*dx);out+=`<circle cx="24" cy="${y+28}" r="8" fill="#175f5e"/>`;
+ out+=line(32,y+28,pos[states[0]],y+28);
+ for(let i=0;i<states.length-1;i++)out+=line(pos[states[i]]+dx-20,y+28,pos[states[i+1]],y+28);
+ out+=line(pos[states[n-1]]+dx-20,y+28,w-30,y+28);out+=`<circle cx="${w-20}" cy="${y+28}" r="9" stroke="#175f5e" fill="none"/><circle cx="${w-20}" cy="${y+28}" r="5" fill="#175f5e"/>`;
+ states.forEach(k=>{out+=rect(pos[k],y,dx-20,56,name(k),"#d8ebe1","#8bb6a8",{lines:20,size:13});});
+ }else{const ps={Queued:[155,100],Running:[435,100],Completed:[735,100],Blocked:[155,290],Failed:[735,290]};out+=`<circle cx="35" cy="220" r="9" fill="#175f5e"/>`;for(const [a,b] of arr){if(a==="[*]"){out+=line(44,220,ps[b][0],ps[b][1]+28)}else if(b==="[*]"){out+=line(ps[a][0]+190,ps[a][1]+28,w-32,220)}else{out+=line(ps[a][0]+190,ps[a][1]+28,ps[b][0],ps[b][1]+28)}}out+=`<circle cx="${w-23}" cy="220" r="9" stroke="#175f5e" fill="none"/><circle cx="${w-23}" cy="220" r="5" fill="#175f5e"/>`;Object.entries(ps).forEach(([k,[x,y]])=>{out+=rect(x,y,190,56,name(k),["Failed","Blocked"].includes(k)?"#f1e5d7":"#d8ebe1","#8bb6a8",{lines:20,size:14})});}
+ return svg(w,h,L("Διάγραμμα καταστάσεων","State machine"),out);}
+const cap={use:L("Δρώντες και περιπτώσεις χρήσης. Ο έλεγχος εξουσιοδότησης συνδέεται με τις προστατευμένες ενέργειες.","Actors and use cases. Authorization is included in protected actions."),activity:L("Οι διάδρομοι δείχνουν ποιος ενεργεί σε κάθε βήμα. Η απόφαση πρόσβασης και η καταγραφή διαφοροποιούν τη ροή.","Swimlanes show who acts at each step. Authorization and record state determine the outcome."),sequence:L("Λογική ακολουθία μηνυμάτων μεταξύ επαγγελματιών, διεπαφής, υπηρεσίας και αποθήκευσης. Όχι πλήρες call graph ή δοκιμή.","Logical message sequence between professionals, UI, service and storage. It is not a full call graph or executed test."),state:L("Εννοιολογικές μεταβάσεις του αποθηκευμένου αντικειμένου. Δεν είναι ακριβή ονόματα enums ή αποτέλεσμα λειτουργικής δοκιμής.","Conceptual lifecycle transitions. Not exact implementation enums or executed test results.")};
+const domain=$("diagram-domain"),type=$("diagram-kind"),select=$("diagram-case"),search=$("diagram-search"),surface=$("diagram-surface"),count=$("diagram-count"),title=$("diagram-name"),caption=$("diagram-caption");
+if(!domain||!type||!select||!surface)return;
+Object.entries(groups).forEach(([k,v])=>{const o=document.createElement("option");o.value=k;o.textContent=v;domain.append(o)});
+function render(){const c=data.cases.find(x=>x.id===select.value);if(!c){surface.textContent=L("Δεν βρέθηκε αντίστοιχο σενάριο.","No matching scenario.");title.textContent="";caption.textContent="";return;}let mode=type.value;const stateOption=type.querySelector('option[value="state"]');stateOption.disabled=!stateFor(c);if(mode==="state"&&!stateFor(c)){mode="use";type.value=mode}const d={use:useCase,activity,sequence,state}[mode](c);surface.innerHTML=d;title.textContent=c.id+" · "+c[en?"en":"el"];caption.textContent=cap[mode];}
+function filter(){let prev=select.value,q=search.value.toLocaleLowerCase().trim();const rows=data.cases.filter(c=>(!domain.value||c.g===domain.value)&&(!q||(c.id+" "+c.el+" "+c.en+" "+actors(c).join(" ")).toLocaleLowerCase().includes(q)));select.replaceChildren();rows.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.id+" · "+c[en?"en":"el"];select.append(o)});if(rows.some(x=>x.id===prev))select.value=prev;count.textContent=rows.length+" / 44 "+L("σενάρια","scenarios");render();}
+domain.addEventListener("change",filter);search.addEventListener("input",filter);select.addEventListener("change",render);type.addEventListener("change",render);
+document.querySelectorAll("[data-diagram-type]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.diagramType;if(v==="state"&&!stateFor(data.cases.find(x=>x.id===select.value)||data.cases[0])){domain.value="";search.value="";filter();select.value="UC02"}type.value=v;render()}));filter();
+})();

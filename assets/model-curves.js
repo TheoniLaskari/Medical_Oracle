@@ -4,7 +4,7 @@ const D={"a3d":{"n":60,"threshold":0.5,"roc_auc":0.8665183537263625,"brier":0.16
 const $=id=>document.getElementById(id);if(!$("curve-model"))return;
 const en=document.documentElement.lang==="en",t=(e,g)=>en?e:g,li=en?1:0,loc=en?"en-GB":"el-GR";
 const fmt=(x,d=3)=>new Intl.NumberFormat(loc,{minimumFractionDigits:d,maximumFractionDigits:d}).format(x), pct=x=>new Intl.NumberFormat(loc,{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2}).format(x);
-const NS="http://www.w3.org/2000/svg", colors=["#146f70","#376f9d"];
+const NS="http://www.w3.org/2000/svg", colors=["#1d4ed8","#b91c1c"];
 function sv(tag,attrs={},str){const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(str!==undefined)el.textContent=str;return el;}
 function el(tag,cls,str){const e=document.createElement(tag);if(cls)e.className=cls;if(str!==undefined)e.textContent=str;return e;}
 function plotBase(svg,xlabel,ylabel,months=false){
@@ -20,9 +20,9 @@ function render(){
  if(isRoc)svg.append(sv("line",{x1:x(0),y1:y(0),x2:x(1),y2:y(1),stroke:"#85949c","stroke-dasharray":"6 5"}));
  const legends=$("curve-legends");legends.replaceChildren();
  for(let j=0;j<items.length;j++){const row=items[j],c=colors[j];const coords=row[kind].map(([u,v])=>x(u)+","+y(v)).join(" ");
- svg.append(sv("polyline",{points:coords,fill:"none",stroke:c,"stroke-width":2.6,"stroke-linejoin":"round","stroke-linecap":"round"}));
+ svg.append(sv("polyline",{points:coords,fill:"none",stroke:c,"stroke-width":j===0?3.2:3.0,"stroke-dasharray":items.length>1&&j===1?"9 5":"none","stroke-linejoin":"round","stroke-linecap":"round"}));
  if(isRoc){const dot=sv("circle",{cx:x(1-row.specificity),cy:y(row.sensitivity),r:5,fill:c,stroke:"#fff","stroke-width":1.5});dot.append(sv("title",{},row.meta.name+" · threshold 0.50 · "+t("Sensitivity ","Ευαισθησία ")+pct(row.sensitivity)+", FPR "+pct(1-row.specificity)));svg.append(dot);}
- const l=el("span","curve-legend");const sw=el("i");sw.style.background=c;l.append(sw,el("span","",row.meta.name+" · "+(isRoc?"AUC "+fmt(row.roc_auc):"AP "+fmt(row.average_precision))));legends.append(l);
+ const l=el("span","curve-legend");const sw=el("i");sw.style.background="transparent";sw.style.width="2em";sw.style.height="0";sw.style.borderTop="3px "+(items.length>1&&j===1?"dashed":"solid")+" "+c;sw.style.borderRadius="0";l.append(sw,el("span","",row.meta.name+" · "+(isRoc?"AUC "+fmt(row.roc_auc):"AP "+fmt(row.average_precision))));legends.append(l);
  }
  $("curve-desc").textContent=isRoc?t("ROC coordinates are computed from the actual replayed held-out scores. The diagonal is random ranking; the marked point is threshold 0.50. AUC is integrated across all thresholds.","Οι συντεταγμένες ROC υπολογίστηκαν από τις πραγματικές προβλέψεις της επανεκτέλεσης. Η διαγώνιος αντιστοιχεί στην τυχαία κατάταξη και η τελεία στο κατώφλι 0,50. Η AUC υπολογίζεται σε όλα τα κατώφλια."):t("Precision–recall curve, sampled for display if necessary. Average precision is calculated on all scores, not from the simplified drawing.","Καμπύλη precision–recall, με υποδειγματοληψία για την προβολή όπου χρειάζεται. Η average precision υπολογίστηκε από όλες τις προβλέψεις, όχι από το απλοποιημένο σχήμα.");
  const cards=$("model-result-cards");cards.replaceChildren();
@@ -41,4 +41,4 @@ function renderSurvival(){
  const tb=$("survival-table");tb.replaceChildren();for(const v of r.h){const tr=el("tr");for(const n of [v.months+" "+t("months","μήνες"),fmt(v.dynamic_auc,4),fmt(v.brier,4)])tr.append(el("td","",n));tb.append(tr);}
 }
 $("curve-model").addEventListener("change",render);$("curve-kind").addEventListener("change",render);$("survival-model").addEventListener("change",renderSurvival);$("survival-metric").addEventListener("change",renderSurvival);render();renderSurvival();
-})();
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-spec-chart]");if(!a)return;const id=a.dataset.specChart,sel=$(id.startsWith("s")?"survival-model":"curve-model");if(!sel)return;sel.value=id.startsWith("s")?id.slice(1):id;sel.dispatchEvent(new Event("change"));});})();
