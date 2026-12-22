@@ -1,0 +1,1 @@
+"use strict";document.querySelectorAll("[data-manual-target]").forEach(link=>link.addEventListener("click",()=>{const detail=document.getElementById(link.dataset.manualTarget);if(detail)detail.open=true;}));const requested=location.hash.slice(1);const initial=document.getElementById(requested);if(initial instanceof HTMLDetailsElement)initial.open=true;
