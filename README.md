@@ -21,3 +21,6 @@ The photographs provide subject-matter context; they do not depict the Medical O
 ## Feasibility study
 
 The public feasibility section summarizes the Medical Oracle feasibility study (December 2026), including the nine scenario aggregates, five-year TCO, economic and cash NPV, sensitivity and proposed risk-screening extensions. It does not publish the original Excel, full internal allocations, confidential procurement data, or any clinical performance claims. The study is indicative and the cash model is intentionally separate from the value of staff capacity.
+
+
+University logos: original Greek and English PNGs from https://www.uth.gr/logotypa-pth (unmodified, displayed as academic affiliation only). Medical Oracle mark and wordmark are separate project assets. All 52 public pages share the same bilingual navigation and footer.
