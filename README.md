@@ -1,10 +1,10 @@
 # OncoAegis · Official website
 
-[Open the official website](https://theonilaskari.github.io/Medical_Oracle/)
+[Open the official website](https://theonilaskari.github.io/OncoAegis/)
 
 Public, bilingual project information for an oncology research prototype (v0.0.1). This repository contains only static website HTML, style, interface scripts and conceptual illustrations. It does **not** contain the medical application, backend, database, model weights, credentials, patient records or private technical documentation.
 
-[Public technical documentation](https://theonilaskari.github.io/Medical_Oracle/documentation/). The application source remains private. Research prototype, not for patient care or autonomous medical decisions.
+[Public technical documentation](https://theonilaskari.github.io/OncoAegis/documentation/). The application source remains private. Research prototype, not for patient care or autonomous medical decisions.
 
 Copyright notice: © 2026 Theoni Laskari; rights and third-party rights are reserved subject to applicable law and university policy. Public website availability does not grant a licence to the private application.
 
