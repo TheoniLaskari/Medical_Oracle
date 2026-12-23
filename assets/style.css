@@ -300,3 +300,5 @@ body{background:var(--bg)}.header{background:#f9fbfa;border-bottom:1px solid #c9
 
 /* OncoAegis wordmark */
 .home-intro h1.project-wordmark{font-size:clamp(44px,6.1vw,80px);letter-spacing:-.05em;white-space:nowrap}.home-intro h1.project-wordmark span{display:inline;color:#9ad5cc;font-size:inherit;font-weight:inherit;letter-spacing:inherit}.home-intro .brand-expansion{font-size:clamp(11px,1.4vw,16px);line-height:1.45;margin:-11px 0 17px;color:#c6e5e2;max-width:40em}.header .brand{font-size:19px;letter-spacing:-.025em}.header .brand small{font-size:9px;letter-spacing:.08em}@media(max-width:550px){.home-intro h1.project-wordmark{font-size:clamp(36px,10.5vw,57px)}.header .brand{font-size:17px}}
+
+.brand .brand-subtitle{display:block;font-size:9px;line-height:1.28;letter-spacing:.015em;font-weight:600;white-space:nowrap;text-transform:none}.header .brand .brand-subtitle{font-size:9px;letter-spacing:.015em}@media(max-width:550px){.header .brand .brand-subtitle{font-size:8px;letter-spacing:0}}
