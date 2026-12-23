@@ -287,7 +287,7 @@ body{background:var(--bg)}.header{background:#f9fbfa;border-bottom:1px solid #c9
 #primary-nav .nav-technical-docs .dropdown{left:auto;right:0}
 #primary-nav a:focus-visible,#primary-nav summary:focus-visible,.menu-toggle:focus-visible{outline:2px solid #0b817a;outline-offset:3px}
 .site-footer{grid-template-columns:1.35fr .85fr 1fr 1.15fr;gap:26px;align-items:start}
-.footer-inner .university-mark{display:inline-flex!important;background:#fff;padding:15px;border-radius:5px;max-width:210px}
+.footer-inner .university-mark{display:inline-flex!important;background:transparent;padding:12px 0;border-radius:0;max-width:210px}.footer-inner .university-mark img{filter:brightness(0) invert(1)}
 .university-mark img{display:block;width:100%;height:auto;max-width:180px;min-width:114px;object-fit:contain}
 .university-affiliation p{line-height:1.5;margin:10px 0 0}
 .diagram-entry{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;background:#d8e9e3;border:1px solid #a3c4ba;border-left:5px solid #147c77;padding:24px;margin-block:30px 48px;border-radius:5px}
